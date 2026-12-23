@@ -1,0 +1,33 @@
+services:
+  qywx_iyuu:
+    image: kukudemajia/qywx_api:latest
+    container_name: qywx_iyuu
+    restart: always
+    ports:
+      - "5007:5005"
+    environment:
+      QYWX_SECRET_KEY: ${QYWX_IYUU_SECRET_KEY:-YOUR_QYWX_IYUU_SECRET_KEY}
+      QYWX_CORPID: ${QYWX_CORPID:-YOUR_QYWX_CORPID}
+      QYWX_AGENTID: ${QYWX_IYUU_AGENTID:-YOUR_QYWX_IYUU_AGENTID}
+      QYWX_SECRET: ${QYWX_SECRET:-YOUR_QYWX_SECRET}
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "5"
+
+  qywx_api:
+    image: kukudemajia/qywx_api:latest
+    container_name: qywx_api
+    restart: always
+    network_mode: host
+    environment:
+      QYWX_SECRET_KEY: ${QYWX_API_SECRET_KEY:-YOUR_QYWX_API_SECRET_KEY}
+      QYWX_CORPID: ${QYWX_CORPID:-YOUR_QYWX_CORPID}
+      QYWX_AGENTID: ${QYWX_API_AGENTID:-YOUR_QYWX_API_AGENTID}
+      QYWX_SECRET: ${QYWX_SECRET:-YOUR_QYWX_SECRET}
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "5"
